@@ -1,0 +1,374 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 330 100% 99%;
+    --foreground: 0 0% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 20%;
+    --primary: 330 59% 91%;
+    --primary-foreground: 0 0% 20%;
+    --secondary: 330 40% 95%;
+    --secondary-foreground: 0 0% 20%;
+    --muted: 330 40% 95%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 43 48% 57%;
+    --accent-foreground: 0 0% 20%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 330 30% 88%;
+    --input: 330 30% 88%;
+    --ring: 330 59% 91%;
+    --radius: 0.75rem;
+    --chart-1: 330 59% 80%;
+    --chart-2: 330 59% 70%;
+    --chart-3: 330 59% 60%;
+    --chart-4: 43 48% 65%;
+    --chart-5: 43 48% 50%;
+    --sidebar: 330 100% 99%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-primary: 330 59% 91%;
+    --sidebar-primary-foreground: 0 0% 20%;
+    --sidebar-accent: 330 40% 95%;
+    --sidebar-accent-foreground: 0 0% 20%;
+    --sidebar-border: 330 30% 88%;
+    --sidebar-ring: 330 59% 91%;
+    --glass: 255 249 251 / 0.7;
+    --glass-border: 248 200 220 / 0.3;
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 330 100% 99%;
+    --card: 0 0% 15%;
+    --card-foreground: 330 100% 99%;
+    --popover: 0 0% 15%;
+    --popover-foreground: 330 100% 99%;
+    --primary: 330 59% 75%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 330 100% 99%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 43 48% 50%;
+    --accent-foreground: 330 100% 99%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 330 100% 99%;
+    --border: 0 0% 100% / 0.15;
+    --input: 0 0% 100% / 0.2;
+    --ring: 330 59% 75%;
+    --chart-1: 330 59% 80%;
+    --chart-2: 330 59% 70%;
+    --chart-3: 330 59% 60%;
+    --chart-4: 43 48% 65%;
+    --chart-5: 43 48% 50%;
+    --sidebar: 0 0% 15%;
+    --sidebar-foreground: 330 100% 99%;
+    --sidebar-primary: 330 59% 75%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 20%;
+    --sidebar-accent-foreground: 330 100% 99%;
+    --sidebar-border: 0 0% 100% / 0.15;
+    --sidebar-ring: 330 59% 75%;
+    --glass: 0 0% 15% / 0.7;
+    --glass-border: 0 0% 100% / 0.15;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Variable", "Inter", system-ui, sans-serif;
+  }
+
+  button:not([disabled]),
+  [role="button"]:not([disabled]) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 249, 251, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(248, 200, 220, 0.3);
+  }
+  
+  .glass-dark {
+    background: rgba(51, 51, 51, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(198, 167, 94, 0.2);
+  }
+  
+  .dark .glass {
+    background: rgba(51, 51, 51, 0.4);
+    border: 1px solid rgba(198, 167, 94, 0.2);
+  }
+  
+  .text-gradient {
+    background: linear-gradient(135deg, #F8C8DC 0%, #C6A75E 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .shadow-glass {
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+  }
+  
+  .shadow-glass-lg {
+    box-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.12);
+  }
+
+  .showcase-card {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+    animation: showcase-enter 700ms ease-out forwards, showcase-float 6s ease-in-out infinite;
+  }
+
+  .showcase-image {
+    transition: transform 500ms ease, filter 500ms ease;
+  }
+
+  .showcase-roulette {
+    --orbit-radius: 176px;
+    position: relative;
+    height: 324px;
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 6px;
+    perspective: 1200px;
+    perspective-origin: center 40%;
+  }
+
+  .showcase-roulette-track {
+    position: relative;
+    width: clamp(106px, 15vw, 162px);
+    height: clamp(212px, 31vw, 330px);
+    transform-style: preserve-3d;
+    animation: showcase-orbit 12s linear infinite;
+  }
+
+  .showcase-roulette-card {
+    position: absolute;
+    inset: 0;
+    transform:
+      rotateY(calc(var(--card-index) * 72deg))
+      translateZ(var(--orbit-radius));
+    backface-visibility: hidden;
+    opacity: 0.95;
+    transition:
+      transform 720ms cubic-bezier(0.2, 0.7, 0.12, 1),
+      opacity 500ms ease;
+  }
+
+  .showcase-roulette-card:hover {
+    transform:
+      rotateY(calc(var(--card-index) * 72deg))
+      translateZ(calc(var(--orbit-radius) + 10px));
+  }
+
+  .showcase-card:hover .showcase-image {
+    transform: scale(1.04);
+    filter: saturate(1.1);
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swipe-x {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .cinematic-bg {
+    z-index: 1;
+    opacity: 0.48;
+    filter: saturate(1.15) contrast(1.08);
+  }
+
+  .cinematic-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.24), transparent 46%),
+      radial-gradient(circle at 80% 75%, rgba(0, 0, 0, 0.24), transparent 46%);
+  }
+
+  .cinematic-frame {
+    position: absolute;
+    width: min(20vw, 240px);
+    aspect-ratio: 9/16;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+    animation: cinematic-drift 18s ease-in-out infinite alternate;
+  }
+
+  .cinematic-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.08);
+    animation: cinematic-zoom 18s ease-in-out infinite alternate;
+  }
+
+  .cinematic-frame-1 {
+    left: 4%;
+    top: 12%;
+    transform: rotate(-8deg);
+    animation-delay: -3s;
+  }
+
+  .cinematic-frame-2 {
+    left: 22%;
+    bottom: 8%;
+    transform: rotate(5deg);
+    animation-delay: -9s;
+  }
+
+  .cinematic-frame-3 {
+    right: 24%;
+    top: 10%;
+    transform: rotate(-4deg);
+    animation-delay: -5s;
+  }
+
+  .cinematic-frame-4 {
+    right: 6%;
+    top: 26%;
+    transform: rotate(7deg);
+    animation-delay: -12s;
+  }
+
+  .cinematic-frame-5 {
+    right: 10%;
+    bottom: 6%;
+    transform: rotate(-6deg);
+    animation-delay: -15s;
+  }
+
+  @keyframes showcase-enter {
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes showcase-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes cinematic-drift {
+    0% {
+      translate: 0 0;
+    }
+    100% {
+      translate: 8px -12px;
+    }
+  }
+
+  @keyframes cinematic-zoom {
+    0% {
+      transform: scale(1.08);
+    }
+    100% {
+      transform: scale(1.16);
+    }
+  }
+
+  @keyframes showcase-orbit {
+    from {
+      transform: rotateX(-4deg) rotateY(0deg);
+    }
+    to {
+      transform: rotateX(-4deg) rotateY(-360deg);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .showcase-roulette {
+      --orbit-radius: 108px;
+      height: 262px;
+      max-width: 360px;
+      padding-top: 4px;
+    }
+
+    .showcase-roulette-track {
+      width: clamp(88px, 22vw, 124px);
+      height: clamp(182px, 40vw, 240px);
+    }
+
+    .showcase-roulette-card:hover {
+      transform:
+        rotateY(calc(var(--card-index) * 72deg))
+        translateZ(calc(var(--orbit-radius) + 6px));
+    }
+
+    .cinematic-bg {
+      opacity: 0.36;
+    }
+
+    .cinematic-frame {
+      width: min(28vw, 170px);
+    }
+
+    .cinematic-frame-4,
+    .cinematic-frame-5 {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-card {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .showcase-image {
+      transition: none;
+    }
+
+    .cinematic-frame,
+    .cinematic-img {
+      animation: none;
+    }
+
+    .showcase-roulette-card {
+      transition: none;
+    }
+
+    .showcase-roulette-track {
+      animation: none;
+      transform: rotateX(-4deg) rotateY(0deg);
+    }
+  }
+}
+
