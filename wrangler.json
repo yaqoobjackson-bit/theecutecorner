@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "019c6842-af9b-7e01-8c9a-9aa4bcc74476",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2025-06-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "upload_source_maps": true,
+  "assets": {
+    "not_found_handling": "single-page-application"
+  },
+  "vars": {
+    "WHATSAPP_TO_NUMBER": "27615102889",
+    "WHATSAPP_PHONE_NUMBER_ID": "REPLACE_WITH_WHATSAPP_PHONE_NUMBER_ID"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "019c6842-af9b-7e01-8c9a-9aa4bcc74476",
+      "database_id": "019c6842-af9b-7e01-8c9a-9aa4bcc74476"
+    }
+  ],
+	  "r2_buckets": [
+	    {
+	      "binding": "R2_BUCKET",
+	      "bucket_name": "019c6842-af9b-7e01-8c9a-9aa4bcc74476"
+	    }
+	  ],
+	  "services": [
+	    {
+	      "binding": "EMAILS",
+	      "service": "emails-service",
+	      "entrypoint": "EmailService",
+	      "props": {
+	        "appId": "019c6842-af9b-7e01-8c9a-9aa4bcc74476"
+	      }
+	    }
+	  ]
+	}
